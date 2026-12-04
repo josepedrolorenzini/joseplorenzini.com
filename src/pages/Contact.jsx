@@ -1,12 +1,21 @@
 import { Mail, MapPin, Globe } from "lucide-react";
 import ContactForm from "../components/ContactForm";
+import { motion as Motion } from "motion/react";
 
 export default function Contact({ header }) {
   return (
     <>
       {header}
 
-      <div className="flex justify-center px-4 py-10">
+      <Motion.div 
+      className="flex justify-center px-4 py-10"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: 1.6,
+          ease: "easeOut",
+        }}
+      >
         <div className="w-full max-w-3xl bg-white/5 backdrop-blur-lg shadow-xl rounded-lg p-6 sm:p-8 border border-white/10 text-gray-200">
           <div className="space-y-10">
             {/* --- HEADER --- */}
@@ -60,7 +69,7 @@ export default function Contact({ header }) {
                 <div className="flex-1">
                   <p className="text-sm text-gray-400 mb-1">Currently Based</p>
                   <p className="text-gray-200 font-medium">
-                    Sydney, Australia{" "}
+                    Valparaiso, Chile{" "}
                   </p>
                   <p className="text-xs text-gray-500 mt-1">
                     Remote • Digital Nomad • Flexible Time Zones
@@ -129,7 +138,7 @@ export default function Contact({ header }) {
             </div>
           </div>
         </div>
-      </div>
+      </Motion.div>
     </>
   );
 }

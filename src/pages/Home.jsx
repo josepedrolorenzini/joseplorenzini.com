@@ -1,10 +1,19 @@
 import { Suspense } from "react";
 import FetchGithub from "../components/FetchGithub";
+import { motion as Motion } from "motion/react";
 
 export default function Home() {
   return (
     <>
-      <div className="bg-white/5 backdrop-blur-lg shadow-xl rounded-tl-sm p-8 border border-white/10 text-gray-200">
+      <Motion.div
+        className="bg-white/5 backdrop-blur-lg shadow-xl rounded-tl-sm p-8 border border-white/10 text-gray-200"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: 1.6,
+          ease: "easeOut",
+        }}
+      >
         <div>
           <h2 className="text-2xl font-bold mb-4" style={{ color: "#b4fb51" }}>
             Full Stack Web Developer + DevOps
@@ -88,7 +97,7 @@ export default function Home() {
             Fluent in English & Spanish .
           </p>
         </div>
-      </div>
+      </Motion.div>
       <div>
         <Suspense fallback={<p>Loading component...</p>}>
           <FetchGithub />
