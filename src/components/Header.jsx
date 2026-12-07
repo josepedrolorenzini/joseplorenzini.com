@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { HomePageLogo } from "../effects/effectsTS";
@@ -5,8 +6,11 @@ import { HomePageLogo } from "../effects/effectsTS";
 const MotionLink = motion.create(Link);
 
 function Header({ header }) {
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div className="mx-2 my-2 flex flex-col items-center justify-between gap-4 md:flex-row">
+    <div className="mx-2 my-2 flex flex-row items-center justify-between gap-4 md:flex-row">
       <motion.div variants={HomePageLogo} initial="initial" animate="animate">
         <MotionLink
           to="/"
@@ -56,6 +60,9 @@ function Header({ header }) {
           Contact
         </MotionLink>
       </nav>
+
+
+      
     </div>
   );
 }
